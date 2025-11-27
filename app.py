@@ -47,7 +47,31 @@ def predict():
     pred = model.predict(x)
     result = CLASS_NAMES[np.argmax(pred)]
 
-    return render_template('predict.html', title="Predict", result=result, image_file=filename)
+    # --- LOGIKA BARU UNTUK REFERENSI ---
+    # Ubah nama hasil (misal: "Acne Fulminans") menjadi nama folder (misal: "acne fulminans")
+    reference_folder_name = result.lower()
+    
+    # Path lengkap ke folder referensi
+    reference_path = os.path.join('static', 'references', reference_folder_name)
+    
+    reference_images = []
+    # Cek apakah folder ada, lalu ambil list gambarnya
+    if os.path.exists(reference_path):
+        # Ambil semua file gambar (jpg, jpeg, png)
+        reference_images = [
+            img for img in os.listdir(reference_path) 
+            if img.lower().endswith(('.png', '.jpg', '.jpeg'))
+        ]
+
+    return render_template(
+        'predict.html', 
+        title="Predict", 
+        result=result, 
+        image_file=filename,
+        # Kirim data referensi ke template
+        ref_folder=reference_folder_name, 
+        ref_images=reference_images
+    )
 
 @app.route('/gallery')
 def gallery():
