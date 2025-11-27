@@ -15,7 +15,7 @@ if not os.path.exists(UPLOAD_FOLDER):
     os.makedirs(UPLOAD_FOLDER)
 
 # Load model
-model = tf.keras.models.load_model('acne.h5')
+model = tf.keras.models.load_model('best_inception_stage1.h5')
 INPUT_SIZE = model.input_shape[1]
 
 CLASS_NAMES = ["Acne Fulminans", "Acne Nodules", "Fungal Acne"]
@@ -53,16 +53,6 @@ def predict():
 def gallery():
     images = os.listdir(UPLOAD_FOLDER)
     return render_template('gallery.html', title="Gallery", images=images)
-
-@app.route('/training_stats')
-def training_stats():
-    stats = {
-        "acc": 95,
-        "val_acc": 93,
-        "loss": 0.12,
-        "val_loss": 0.21
-    }
-    return render_template('training_stats.html', title="Training Stats", stats=stats)
 
 if __name__ == '__main__':
     app.run(debug=True)
